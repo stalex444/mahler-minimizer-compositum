@@ -23,7 +23,18 @@
     "PlasticThreshold.coxeter_E10_lehmer",
     "PlasticThreshold.coxeter_E_plastic",
     "PlasticThreshold.coxeter_E_spectrum",
-    "PlasticThreshold.coxeter_E_salem"
+    "PlasticThreshold.coxeter_E_salem",
+    "PlasticThreshold.mirror_identity",
+    "PlasticThreshold.mirror_reverse",
+    "PlasticThreshold.family_antireciprocal",
+    "PlasticThreshold.family_reflect",
+    "PlasticThreshold.plastic_not_reciprocal",
+    "PlasticThreshold.plastic_inv_not_root",
+    "PlasticThreshold.plastic_salem_nondegenerate",
+    "PlasticThreshold.coxeter_E_antireciprocal",
+    "PlasticThreshold.coxeter_D_bridge",
+    "PlasticThreshold.coxeter_D_unit_circle",
+    "PlasticThreshold.d_seed_reverse"
   ],
   "permitted_axioms": [
     "propext",
