@@ -1,131 +1,76 @@
-BUILD RECORD — plastic-number-threshold v3 (candidate version 3 of PALOMAR-2026-09-01-000005)
-Generated 2026-11-27; regenerated the same day after the version-3 text fixes and the rename of the
-new module to PdtCoxeterMirror (namespace PlasticThreshold.CoxeterMirror). Package dir: palomar/plastic_threshold_v3 (local; built from the registered
-version-2 tree, stalex444/mahler-minimizer-compositum at 84b364a, which was not modified).
+Mahler minimizers and the Salem factors of the E_m Coxeter polynomials
+Local verification for proposed v3 of PALOMAR-2026-09-01-000005
+2026-11-27, Linux x86_64
 
-TOOLCHAIN
-  lean-toolchain : leanprover/lean4:v4.35.0-rc2
-  lean --version : Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
-  Mathlib rev    : 065356127b1dc0016f66b7283ce0ce2c4055aa55
-  lake-manifest (package name "plastic_number_threshold"):
-  mathlib          065356127b1dc0016f66b7283ce0ce2c4055aa55
-  plausible        e50948299c4dc4a4c21b1c34b6a6a4fddc19f912
-  LeanSearchClient 95e037bfdc31d3916ac615446847fb01960e2719
-  importGraph      10930f8138f0462dbd744a91fc03a16fae0e046f
-  proofwidgets     4c70ac059693669e5756e32a7a94b57ee1e99dc5
-  aesop            75d936c7af167cc93fac0d31237682fc2204591d
-  Qq               786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334
-  batteries        ed9b316aabe389fec1ef43c3326ab48c7e59be42
-  Cli              2842b9871b04862f944c032e34052cb9448ccb71
-  Build method: `lake build` in the package directory, with each .lake/packages/<pkg> a symlink to
-  an existing local checkout at the identical manifest revisions (no Mathlib download, no
-  `lake update`). .lake/build was created fresh in this session, so every .olean was produced
-  by 4.35.0-rc2 from the current sources. After the rename, PdtCoxeterMirror, Challenge and
-  Solution were rebuilt from source, and PdtCoxeterMirror.lean was re-elaborated with
-  `lake env lean` (no messages).
+Input
+  Previous v3 candidate: 1a85306b04fb78a47ea5526c840105b46eec7a32
+  Version-2 baseline: 84b364a
+  Lean: 4.35.0-rc2 (11acb17ec6b07a8f9e9173e6845197929540936b)
+  Mathlib: 065356127b1dc0016f66b7283ce0ce2c4055aa55
+  Registry preflight scripts: PalomarRegistry/PalomarSubmission at
+    65f0154ed776cd26c224254aa57b379137f28b0d
 
-BUILD RESULT (final `lake build`, all defaultTargets): Build completed successfully (8970 jobs).
-  ℹ [8931/8970] Replayed PdtIrreducible
-  ℹ [8935/8970] Replayed PdtRulerMinpoly
-  ℹ [8937/8970] Replayed PdtRulerRecurrence
-  ℹ [8939/8970] Replayed PdtRulerCensus
-  ℹ [8941/8970] Replayed PdtRulerMeasure
-  ⚠ [8949/8970] Replayed PdtSalemCircle
-  ⚠ [8951/8970] Replayed PdtSalemArith
-  ⚠ [8953/8970] Replayed PdtSalemMinus
-  ⚠ [8957/8970] Replayed PdtSalemEndgame
-  ℹ [8959/8970] Replayed PdtPisotBoundary
-  ⚠ [8967/8970] Replayed Challenge
-  ℹ [8969/8970] Replayed Solution
-  (modules without a status line printed no messages; the new module PdtCoxeterMirror printed none.)
+Build and axiom checks
+  lake build: Build completed successfully (8974 jobs).
+  All 25 #print axioms outputs in Solution.lean used at most propext,
+  Classical.choice and Quot.sound. The 25 placeholders in Challenge.lean
+  describe the statements for comparison. Solution imports its proof
+  modules independently of Challenge.
+  The first 22 theorem names and the corresponding theorem statements in
+  both modules were checked against version 2. All 22 matched exactly.
+  The three selected additions are coxeter_E_torsion_orders,
+  coxeter_E_salem_factorization and coxeter_E_irreducible_iff, all in
+  the PlasticThreshold namespace. PdtCoxeterMirror still builds separately.
 
-VERSION 3 CHANGES (relative to version 2, 84b364a)
-  All 17 version-2 proof modules (every Lean file other than Challenge and Solution), and
-  lake-manifest.json, lean-toolchain, LICENSE, .gitignore and the preflight workflow:
-  byte-identical to 84b364a (verified by cmp).
-  PdtCoxeterMirror    NEW — statements (23)-(33); imports PdtCoxElt (charpoly_cox) and
-                      PdtCoxeterBridge (coxeter_E_bridge_explicit).
-  Challenge           22 version-2 statements byte-identical; (23)-(33) appended; the opening
-                      docstring updated (statement count, (23)-(33), vocabulary, D_n). Outside
-                      comments and docstrings the file differs from version 2 only by the append.
-  Solution            22 version-2 proofs byte-identical; (23)-(33) appended; import PdtCoxeterMirror;
-                      the header comment's module list updated.
-  lakefile.toml       PdtCoxeterMirror added as a lean_lib and default target.
-  comparator.json     eleven names appended.
+Metadata and mathematical cross-checks
+  The pinned Palomar source audit accepted all 22 Lean source files.
+  The pinned formalization metadata validator accepted formalization.yaml.
+  Its 25 theorem alignment entries match comparator.json in order.
+  Independent exact factorization of the integer polynomial at ranks
+  10, 11, 12, 13, 38 and 39 gives Salem degrees 10, 10, 10, 8, 30 and 32.
+  The Lean statements and proofs quantify over all ranks m >= 10.
 
-COMPARED STATEMENTS: 33 (comparator.json); permitted axioms propext, Quot.sound, Classical.choice
-#print axioms (Solution.lean, final build):
-  'PlasticThreshold.plastic_salem_family' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.family_pos_of_rho_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.lehmer_first_rung' depends on axioms: [propext, Quot.sound]
-  'PlasticThreshold.lehmer_root_below_plastic' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.ruler_second_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.ruler_conjugates_eq_embedding_products' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.ruler_conjugates_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.ruler_unit' depends on axioms: [propext, Quot.sound]
-  'PlasticThreshold.rulerPoly_nonreciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.ruler_degree_multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.ruler_linearDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.ruler_conjugate_census' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.ruler_house' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.ruler_mahler_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.ruler_mahler_eq_quartic_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.product_recurrence_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.product_annihilator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.coxeter_E_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.coxeter_E10_lehmer' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.coxeter_E_plastic' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.coxeter_E_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.coxeter_E_salem' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.mirror_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.mirror_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.family_antireciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.family_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.plastic_not_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.plastic_inv_not_root' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.plastic_salem_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.coxeter_E_antireciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.coxeter_D_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.coxeter_D_unit_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PlasticThreshold.d_seed_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reproduction with the pinned Lean release
+  lake exe cache get
+  lake build
+  lake comparator --config comparator.json
 
-STATEMENT IDENTITY CHECK: a check file (kept outside the package) imports Solution, re-elaborates
-the full Challenge.lean statement block inside `namespace ChallengeCopy`, and compares
-ConstantInfo.type and levelParams of every comparator name with the Solution constant by Expr
-equality. Output: "statement check: 33/33 compared statements elaborate to identical types".
+Recovery audit, 2026-11-27
+  The recovered archive matched every original source hash recorded below.
+  A metadata-only correction now discloses the PdtSalemMinus refactoring in
+  fidelity clause (vii); its hash below reflects that correction.
+  The preflight workflow now runs on pushes to main and pins the current
+  PalomarSubmission pipeline 046554302064b2c83c2b924bea6db87fc5900c68.
+  No Lean source or comparator configuration changed during recovery.
+  The local build results above are the original revision verification, not
+  a claim that the new remote preflight has already completed.
 
-SORRY COUNT (non-comment lines): Challenge.lean 33 (one placeholder per compared statement); all other
-  .lean files: 0
-NATIVE_DECIDE COUNT: 0 (all files)
-axiom/opaque/admit/implemented_by/@[extern] declarations: 0
-
-FILES (sha256  lines  name) — regenerated 2026-11-27, last, after the version-3 text fixes and the
-module rename; same file set as the version-2 block (every .lean file, comparator.json, lakefile.toml,
-lake-manifest.json, lean-toolchain, LICENSE, README.md, formalization.yaml; BUILD.txt cannot hash itself)
-  d1dc6f24993e0f140f6fe8ef799f4c34982f7834da7dfb3ef0058cf25e37a4a9    643  Challenge.lean
-  f5d55defaa0c63d30a09f3be25c5f66421f5da17a421e4b5753a17dc52603f23    248  PdtCoxElt.lean
-  57d0f95b10062261b933b98f2c40d6dadee1672ba8321e727104cde90f17bcdb    307  PdtCoxeterBridge.lean
-  4bd81082b3b720d07f415b91676e504873c157f6873aa68513b8fca0d8dd548e    402  PdtCoxeterMirror.lean
-  c33921f620e369196fd083d1e24409a81941fb65c47bedb1cd1e3174b946b98d    271  PdtCoxeterSpectral.lean
-  806b281ce038dccf07fb7602e5352a2581af1f6b077621a7de8bd6c8bad54423    221  PdtIrreducible.lean
-  114cd38680235823481453a449f104c724777d535f60a0867c888ee25086ad98    154  PdtPisotBoundary.lean
-  afb253a660e5f9fdd177beb5e38eaba134c35fdad280f120523313c829897053    481  PdtPisotLadder.lean
-  aa6e937fdfc2637d8a95a6aeb38ba3b9c2a2815f2c848092a0af54c90ec17c99    783  PdtRulerCensus.lean
-  01c5d92495397927ed696bbce6b1832aee49a88e740c4a3df1400f80defcb749    587  PdtRulerMeasure.lean
-  6d68205291c0e1ef9b1f0163208d119e924e9b7d5e988ab766afcc96c07c3ed5    633  PdtRulerMinpoly.lean
-  b4904efd7f39b1902dc2b35380cb109ecef2d874de99746f45b4bf51ca8c5a19    175  PdtRulerRecurrence.lean
-  d050b49db1d036f565183282b2ce597c787f5fbbd246346caa82a2b9191a6b15    402  PdtSalemArith.lean
-  fc551a1d72f3639f3640b3ae81fb79b1db5f70a32e63e6ecf9cb752a97a5da90    907  PdtSalemCircle.lean
-  225b80d166f0ed0032b5c8431b6495ee50e2c5f4b977981197e957578b8bd212    769  PdtSalemEndgame.lean
-  faaffd9e9d0a608bbe715ae6c6e5afbf98c72efe1f94fea6a2490e4d31e2d3f9    621  PdtSalemFamily.lean
-  1658894aff5c7c7fc8ca3997420d387b3e5df34bc9828bb800e4989dc59b5542    697  PdtSalemMinus.lean
-  14fe11b324b1b8ed9daf475ca193e7424e2130e48efe7936bc635e2072fc6a3c    252  PdtSalemPlasticPattern.lean
-  ee08e5fcfc498eb8f022427e1ba1f4f0fd051d81c06f9ec975279a2cc6001e6a    150  PdtStarDet.lean
-  6cd7f4d7b0dadd296a82a456c65f6ccb924fc36b2ba016f2b13e5cf18bb5a109    463  Solution.lean
-  a214bc9fa7873f0ebce4c7b39a71828a8dc95af884d7abe5ebf63ff7432102fd     44  comparator.json
-  ccf92369122aeb563f5ca7cb99b6ddbf20565b3e1e38fe7961349692f143d2fc     67  lakefile.toml
-  14f65cb44e8c50f7690242950c7ccf40d755a547abe556d6e8abb1a5b27a0c0a    116  lake-manifest.json
-  8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a      1  lean-toolchain
-  d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb     21  LICENSE
-  e30694df43eec77ac1bfd1d16759e00a12490910765edd0c7ef569c584a60901    324  README.md
-  9e9614b7964e0b623edd1f5e21bf7005028f84a009aa675fc149c2253aefff1c   1364  formalization.yaml
+SHA-256 of the checked source and configuration files
+  793f8029deb651b6a9dba15face0d8a68f804f393a569a81b175e0e8c9cb75f6  Challenge.lean
+  f5d55defaa0c63d30a09f3be25c5f66421f5da17a421e4b5753a17dc52603f23  PdtCoxElt.lean
+  57d0f95b10062261b933b98f2c40d6dadee1672ba8321e727104cde90f17bcdb  PdtCoxeterBridge.lean
+  ddcccdf86604fbe0c35229ef7f30d29004084ba458ad456118f33a6f58d8cc75  PdtCoxeterCyclotomic.lean
+  4bd81082b3b720d07f415b91676e504873c157f6873aa68513b8fca0d8dd548e  PdtCoxeterMirror.lean
+  13bdd78bd6390e3c280e7253fa9e18c94995f289bb7e51eedaf626563aab712a  PdtCoxeterSalemFactor.lean
+  c33921f620e369196fd083d1e24409a81941fb65c47bedb1cd1e3174b946b98d  PdtCoxeterSpectral.lean
+  806b281ce038dccf07fb7602e5352a2581af1f6b077621a7de8bd6c8bad54423  PdtIrreducible.lean
+  114cd38680235823481453a449f104c724777d535f60a0867c888ee25086ad98  PdtPisotBoundary.lean
+  afb253a660e5f9fdd177beb5e38eaba134c35fdad280f120523313c829897053  PdtPisotLadder.lean
+  aa6e937fdfc2637d8a95a6aeb38ba3b9c2a2815f2c848092a0af54c90ec17c99  PdtRulerCensus.lean
+  01c5d92495397927ed696bbce6b1832aee49a88e740c4a3df1400f80defcb749  PdtRulerMeasure.lean
+  6d68205291c0e1ef9b1f0163208d119e924e9b7d5e988ab766afcc96c07c3ed5  PdtRulerMinpoly.lean
+  b4904efd7f39b1902dc2b35380cb109ecef2d874de99746f45b4bf51ca8c5a19  PdtRulerRecurrence.lean
+  d050b49db1d036f565183282b2ce597c787f5fbbd246346caa82a2b9191a6b15  PdtSalemArith.lean
+  fc551a1d72f3639f3640b3ae81fb79b1db5f70a32e63e6ecf9cb752a97a5da90  PdtSalemCircle.lean
+  225b80d166f0ed0032b5c8431b6495ee50e2c5f4b977981197e957578b8bd212  PdtSalemEndgame.lean
+  faaffd9e9d0a608bbe715ae6c6e5afbf98c72efe1f94fea6a2490e4d31e2d3f9  PdtSalemFamily.lean
+  dc2031e90065af170622a0ec475d8d96ed88d80e7ea72513d817a1b06ece97a7  PdtSalemMinus.lean
+  14fe11b324b1b8ed9daf475ca193e7424e2130e48efe7936bc635e2072fc6a3c  PdtSalemPlasticPattern.lean
+  ee08e5fcfc498eb8f022427e1ba1f4f0fd051d81c06f9ec975279a2cc6001e6a  PdtStarDet.lean
+  f7d8167ed9edf9fd02a60f5c3633b3bece83fed310d6cf4aefadfb4a5f087e80  Solution.lean
+  9f7605cc02e712cffa457d86e08b0da95e6620de16124376988452b6be793ec8  README.md
+  8f0ec1800b1817d693a976ff0f39917be697f6937724c6bfed5c2ccd55364a51  comparator.json
+  0cdae53443ee78f1ccc2befd20b5ab653435f0b236200406344f7d7067188fd0  formalization.yaml
+  a5053c547e7add213c8af015fed5cf3855a5ba3f584e240baede6a3ba76f3a08  lakefile.toml
+  14f65cb44e8c50f7690242950c7ccf40d755a547abe556d6e8abb1a5b27a0c0a  lake-manifest.json
+  8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a  lean-toolchain

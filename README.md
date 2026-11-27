@@ -1,13 +1,57 @@
-# The compositum of the two Mahler minimizers, with the Bedford–Kim plastic family and its `E_m` Coxeter bridge
+# Mahler minimizers and the Salem factors of the Eₘ Coxeter polynomials
 
-**Version 3** of the registered entry PALOMAR-2026-09-01-000005 (version 1:
-seventeen compared theorems, Lean 4.31.0; version 2: twenty-two, Lean
-4.35.0-rc2 / Mathlib `065356127b1d`, adding the `E_m` Coxeter bridge).
-Version 3 keeps the twenty-two statements of version 2 unchanged, on the
-same toolchain and Mathlib, and adds eleven: **the mirror** — the
-anti-reciprocity of the Bedford–Kim family and of `(X − 1)` times the `E_m`
-Coxeter polynomials, the non-reciprocity of `x³ − x − 1`, and the `D_n` contrast.
-Thirty-three compared theorems.
+Candidate version 3 of PALOMAR-2026-09-01-000005. The comparator selects 25
+statements. The first 22 are the version-2 statements. The three additions
+recover the minimal polynomial of the Coxeter spectral radius for every
+rank *m* ≥ 10.
+
+## Which eigenvalues belong to the Salem number?
+
+The Coxeter characteristic polynomial has degree *m*. Knowing that its
+largest eigenvalue is a Salem number leaves an arithmetic question open.
+Which unit-circle eigenvalues are conjugates of that number, and which are
+roots of unity contributed by other factors? Gross, Hironaka and McMullen
+answer this for the Eₘ family. This revision formalizes their hyperbolic-rank
+classification and its irreducibility corollary. [Gross–Hironaka–McMullen, Theorem 1.1 and Corollary 1.4](https://doi.org/10.1016/j.jnt.2008.09.021)
+
+Write Φₖ for the *k*th cyclotomic polynomial. Include one copy of Φₖ
+precisely when its row applies. Several rows can apply together.
+
+| Order *k* | Condition on *m* |
+| --- | --- |
+| 2 | *m* ≡ 1 mod 2 |
+| 3 | *m* ≡ 0 mod 3 |
+| 5 | *m* ≡ 4 mod 5 |
+| 8 | *m* ≡ 5 mod 8 |
+| 12 | *m* ≡ 6 mod 12 |
+| 18 | *m* ≡ 7 mod 18 |
+| 30 | *m* ≡ 8 mod 30 |
+
+- **(23) `coxeter_E_torsion_orders`** classifies every primitive root
+  of unity in the bridge numerator. Its additional simple root at 1 is
+  cancelled by the denominator *X* − 1.
+- **(24) `coxeter_E_salem_factorization`** proves that the characteristic
+  polynomial of the explicit Coxeter matrix over ℚ equals the minimal
+  polynomial of its real root λ in (1, ρ) times the selected factors.
+  Each occurs with multiplicity one.
+- **(25) `coxeter_E_irreducible_iff`** proves that the characteristic
+  polynomial is irreducible over ℚ precisely when *m* is congruent to
+  2, 10, 16, 20, 22, 26 or 28 modulo 30.
+
+At rank 10 no row applies. Lehmer’s polynomial is the full degree-10 minimal
+polynomial. At rank 13 the rows for Φ₂ = *X* + 1 and Φ₈ = *X*⁴ + 1 apply.
+They account for five degrees and leave a Salem number of degree eight. In
+general, subtract the sum of the selected Euler totients from *m* to obtain
+the Salem degree. The corresponding Bedford–Kim index is *m* − 3.
+
+The Lean proof rules out every other order by eliminating the variable power
+using cyclotomic conjugacies, then computes the admissible rank for each
+remaining order. Root simplicity and Kronecker’s theorem identify the
+remaining factor. This proof formalizes published mathematics. The paper’s
+general results on joins and decorated diagrams are outside the scope of this
+version. [Beukers–Smyth, Lemma 1(ii)](https://www.maths.ed.ac.uk/~chris/preprints/beukers_smyth.pdf)
+
+## The version-2 results on Mahler measure and Coxeter spectra
 
 Kernel-checked certificates, in Lean 4 + Mathlib, for the
 multiplicative compositum of the two registered Mahler minimizers —
@@ -32,73 +76,6 @@ M(rulerPoly) = (ρQ)² · M(X⁴ − X − 1),   M(X⁴ − X − 1) = ψ
 with `ψ` the real root `> 1` of `ψ⁴ = ψ³ + 1` — the degree-4 quantity
 pinned in the registered sibling, consumed here as the compared
 identity `ruler_mahler_eq_quartic_measure`.
-
-## New in version 3: the mirror (statements 23–33)
-
-Write `P = X³ − X − 1` and `P* = X³ + X² − 1`. The family of statements
-(1)–(4) is `χ_n = X^(n+1)·P + P*`, and by (18) `(X − 1)·charpoly(c_{E_m}) =
-χ_{m−3}`. Version 3 certifies the reversal structure of this family and
-contrasts it with the `D_n` star trees. Kernel-checked, hypotheses inline:
-
-- **(23) `mirror_identity`** — over any field, for `x ≠ 0`,
-  `x³·P(1/x) = −P*(x)`.
-- **(24) `mirror_reverse`** — over any nontrivial commutative ring,
-  `reverse(X³ − X − 1) = −(X³ + X² − 1)`: the second summand of `χ_n` is the
-  reversed first seed, up to sign.
-- **(25) `family_antireciprocal`** — for every `n` and every `x ≠ 0` in any
-  field, `x^(n+4)·χ_n(1/x) = −χ_n(x)`.
-- **(26) `family_reflect`** — over any commutative ring,
-  `reflect (n+4) χ_n = −χ_n`: every `χ_n` is anti-reciprocal of degree
-  `n + 4`.
-- **(27) `plastic_not_reciprocal`** — over `ℤ`, `X³ − X − 1` is neither its
-  reversal nor the negative of its reversal.
-- **(28) `plastic_inv_not_root`** — in any field, if `ρ³ = ρ + 1` then `ρ⁻¹`
-  is not a root of `X³ − X − 1`: no root's inverse is a root.
-- **(29) `plastic_salem_nondegenerate`** — for real `ρ` with `ρ³ = ρ + 1`,
-  `P(1/ρ) ≠ 0`, written exactly as the nondegeneracy hypothesis of the main
-  construction in the registered Salem entry PALOMAR-2026-09-02-000003.
-- **(30) `coxeter_E_antireciprocal`** — for every `m ≥ 4`, with `A` the `E_m`
-  Cartan matrix of (18), `(X − 1)·charpoly(c)` has degree `m + 1` and is
-  anti-reciprocal at that degree (from (18) and (26)).
-- **(31) `coxeter_D_bridge`** — for every `n ≥ 4`, with `A` the generalized
-  Cartan matrix of `D_n = T(2,2,n−2)` (long arm `0, …, n−4`, center `n−3`,
-  leaves `n−2`, `n−1`), `(X − 1)·charpoly(c) = (X² − 1)(X^(n−1) + 1)`.
-  Proved by a new determinant recurrence along the long arm, analogous to the
-  one behind (18), together with the same Howlett identity.
-- **(32) `coxeter_D_unit_circle`** — every complex root of the `D_n` Coxeter
-  polynomial has modulus one. Classical: `D_n` is of finite type, its Coxeter
-  element has order `h = 2n − 2`, and its eigenvalues are `exp(2πi·m_j/h)` at
-  the exponents `m_j` (Humphreys, *Reflection Groups and Coxeter Groups*, CUP
-  1990, Ch. 3); Evripidou 2015 records `ρ(cox_{D_n}) = 1` (p. 5 of
-  arXiv:1401.3128v2).
-- **(33) `d_seed_reverse`** — over any nontrivial commutative ring,
-  `reverse(X² − 1) = −(X² − 1)`. The right side of (31) is
-  `X^(n−1)·(X² − 1) + (X² − 1)`: the same two-term shape as `χ_n`, with a seed
-  that is its own reversal up to sign. Contrast (27). The `D_n` spectrum is
-  unimodular because `D_n` is of finite type, not because of the seed's
-  self-reversal: `E_4, …, E_9` have the non-reciprocal seed `P` and unimodular
-  spectra.
-
-**Prior art — no mathematical novelty is claimed for (23)–(33).** The
-anti-reciprocal two-term form is classical: Evripidou, *Coxeter polynomials
-of Salem trees*, Colloq. Math. 141 (2015), Thm 2.2(a) in its `i = 0` case,
-`(t − 1)·cox(S^(0)_{p,q,r}) = t^(r+2)·F^(0)_{p,q}(t) − F^(0)*_{p,q}(t)` (for
-`i > 0` the theorem carries the extra factor `(t + 1)^i`; theorem and example
-numbers are those of arXiv:1401.3128v2, not checked against the journal
-version), and Gross–Hironaka–McMullen, J. Number Theory 129 (2009),
-Prop. 4.2. The `D_n` factorization (31) is Evripidou's Example 2.6,
-`cox_{D_n}(t) = [t^(n−1)(t² − 1) + t² − 1]/(t − 1) = tⁿ + t^(n−1) + t + 1`.
-The reversed-summand construction `z^m·P ± z^p·P(1/z)` and its
-nondegeneracy condition `P(1/α) ≠ 0` are Salem's (R. Salem, *Algebraic
-Numbers and Fourier Analysis*, Heath, 1963, Ch. III, Theorem IV and its
-proof, pp. 30–31), kernel-checked in the registered entry
-PALOMAR-2026-09-02-000003; in particular (25) is an explicit instance of the
-generic anti-self-inversive identity `Rm_eval_inv` of the module
-`PdtSalemMinus` carried here from that entry. Convention: Evripidou's
-`S^(0)_{p,q,r}` counts arms WITHOUT the center (`E_n = S^(0)_{1,2,n−4}`); the arm
-lengths here count the center (`E_m = T(2,3,m−3)`, `D_n = T(2,2,n−2)`). The
-contribution is the kernel certificate, on the same compared surface as the
-bridge (18).
 
 ## New in version 2: the Coxeter bridge (statements 18–22)
 
@@ -240,7 +217,7 @@ degree is open in the literature — nothing here claims it. The
 dynamical realization of the roots as automorphism entropies remains
 cited, not formalized. Hypotheses are inline — ρ, `Q`, `ψ` enter only
 through their defining equations plus root-selection inequalities, and
-the `E_m` and `D_n` Cartan matrices only through their entries — and the compared
+the `E_m` Cartan matrices only through their entries — and the compared
 statements use only core Mathlib vocabulary with no custom definitions.
 Axioms on every compared theorem: at most `propext`, `Classical.choice`,
 `Quot.sound`.
@@ -270,7 +247,7 @@ computation, certified.
 
 ## Layout and build
 
-`Challenge.lean` states the thirty-three results with placeholder
+`Challenge.lean` states the twenty-five results with placeholder
 proofs and imports Mathlib only; `Solution.lean` proves them all by
 transfer from the proof modules; `comparator.json` is the machine
 comparison surface; `formalization.yaml` carries sources,
@@ -286,10 +263,9 @@ unchanged): `PdtIrreducible`,
 `PdtRulerMeasure`, `PdtRulerRecurrence`. The bridge: `PdtStarDet` (the
 determinant recurrence), `PdtCoxElt` (Coxeter elements of a generalized
 Cartan matrix; Howlett's identity), `PdtCoxeterBridge` (statements
-18–20), `PdtCoxeterSpectral` (statements 21–22). The mirror (version 3):
-`PdtCoxeterMirror` (statements 23–33). The Salem certificate:
+18–20), `PdtCoxeterSpectral` (statements 21–22). The Salem certificate:
 `PdtSalemCircle`, `PdtSalemArith`, `PdtSalemMinus`, `PdtPisotLadder`,
-`PdtSalemEndgame`, carried unchanged, apart from the module-system header, from the registered Salem entry
+`PdtSalemEndgame`, ported from the registered Salem entry
 PALOMAR-2026-09-02-000003 ([stalex444/salem-theorem](https://github.com/stalex444/salem-theorem));
 `PdtPisotBoundary`, identical apart from the module-system header to the module of the same name in
 the registered entries PALOMAR-2026-08-31-000004 (mahler-measure-minima)
@@ -300,6 +276,10 @@ verbatim from `PdtMahlerWindow` of stalex444/pdt-lean) of a module of the
 author's unpublished development; the source module is not public, so the
 trim is disclosed rather than externally checkable — every line of it is
 kernel-checked in this build.
+
+Version 3 adds `PdtCoxeterCyclotomic` and `PdtCoxeterSalemFactor`.
+`PdtSalemMinus` now exposes the root simplicity already established inside
+its spectral proof. `PdtCoxeterMirror` remains available as an auxiliary module.
 
 ```
 lake exe cache get

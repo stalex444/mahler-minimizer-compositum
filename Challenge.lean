@@ -3,7 +3,19 @@ public import Mathlib
 
 @[expose] public section
 /-!
-# The compositum of the two Mahler minimizers, with the Bedford–Kim plastic family and its `E_m` Coxeter bridge
+# Mahler minimizers and the Salem factors of the Coxeter polynomials
+
+## Version 3. The Salem minimal polynomial in the `E_m` Coxeter family
+
+Which eigenvalues of the Coxeter element are conjugates of its Salem spectral
+radius? For every rank `m ≥ 10`, seven rank congruences select the cyclotomic
+factors. Removing one copy of each gives the minimal polynomial over ℚ. At
+rank 10 this is Lehmer’s full degree-10 polynomial. At rank 13 the factors
+`X + 1` and `X^4 + 1` leave a Salem factor of degree eight. Statements (23)–(25)
+formalize the hyperbolic case of Gross–Hironaka–McMullen, Theorem 1.1, and
+their irreducibility criterion, Corollary 1.4. The Bedford–Kim index is `m − 3`.
+
+## The inherited Mahler and Coxeter results
 
 Two polynomials anchor the small-Mahler-measure literature. `x³ − x − 1` has
 real root ρ, the plastic number: Smyth proved that its measure is the
@@ -16,14 +28,13 @@ irreducible integer polynomials at each degree
 `d ∈ {2, 3, 4}` is kernel-certified in the registered entry
 PALOMAR-2026-08-31-000004 (stalex444/mahler-measure-minima): the
 selection of the pair `(ρ, Q)` is the literature's and the registry's,
-not this entry's. The entry compares exactly these thirty-three statements:
-(1)–(4) the spectral half (the Bedford–Kim plastic family), (5)–(7) the
-exclusion witness and the embedding-product identification, (8)–(17) the
-compositum, (18)–(22) the Coxeter bridge, which identifies the spectral half
-with the Coxeter-element spectra of the `E_m` star trees, and (23)–(33) the
-mirror (version 3): the anti-reciprocity of the Bedford–Kim family and of
-`(X − 1)` times the `E_m` Coxeter polynomials, the non-reciprocity of
-`x³ − x − 1`, and the `D_n` contrast. The compositum statements certify the multiplicative
+not this entry's. The entry compares TWENTY-FIVE statements: (1)–(4) the
+spectral half (the Bedford–Kim plastic family), (5)–(7) the exclusion
+witness and the embedding-product identification, (8)–(17) the compositum,
+and (18)–(22) the Coxeter bridge, which identifies the spectral half with
+the Coxeter-element spectra of the `E_m` star trees. In (23)–(25) we classify
+their torsion eigenvalues, recover their Salem minimal polynomials and determine
+exactly which ranks have irreducible characteristic polynomial. The compositum statements certify the multiplicative
 compositum of that pair — the degree-12 minimal polynomial of `ρQ`
 ("ruler", in statement names, is the source project's term for the
 product `ρQ`; nothing in any statement depends on it), written out in
@@ -156,16 +167,15 @@ studied by Blanc–Cantat (JAMS 29 (2016)) and Kim (arXiv:2312.17729,
 preprint).
 
 Hypotheses are inline — `ρ`, `Q`, `ψ` enter only through their defining
-equations plus root-selection inequalities, and the `E_m` and `D_n` Cartan
-matrices only through their entries (`hA`) — and the statements use
+equations plus root-selection inequalities, and the `E_m` Cartan matrices
+only through their entries (`hA`) — and the statements use
 only core Mathlib vocabulary: `Filter.Tendsto`, `nhds`, the complex
 norm, `minpoly`, `Polynomial.rootSet`, `Set.ncard`,
 `Polynomial.mahlerMeasure`, `IntermediateField` adjoin/sup,
 `Module.finrank`, `Finset.range` sums, `Matrix.charpoly`,
 `Matrix.diagonal`, `List.finRange`/`List.prod`, `!![…]` matrix literals,
 `Matrix.map`, `Int.castRingHom`, `Polynomial.map`/`eval`, `spectrum`,
-`IsIntegral`, `Polynomial.aeval`, `Polynomial.reverse`,
-`Polynomial.reflect`, `Polynomial.natDegree`. No custom definitions.
+`IsIntegral`, `Polynomial.aeval`. No custom definitions.
 
 Sources (full bibliography with DOIs in `formalization.yaml`):
 C. J. Smyth, "On the product of the conjugates outside the unit circle
@@ -522,64 +532,20 @@ theorem coxeter_E_salem (rho : ℝ) (hrho : rho ^ 3 = rho + 1)
       (Polynomial.aeval ((lam : ℂ))⁻¹) (minpoly ℚ lam) = 0 := by
   sorry
 
-/-! ### The mirror: anti-reciprocity of the family, and the `D_n` contrast (version 3) -/
-
-open Polynomial in
-/-- **(23) The mirror identity.**  For `x ≠ 0` in any field, `x³·P(1/x) = −P*(x)`, where `P = X³ − X − 1`
-and `P* = X³ + X² − 1`. -/
-theorem mirror_identity {K : Type*} [Field K] (x : K) (hx : x ≠ 0) :
-    x ^ 3 * ((x⁻¹) ^ 3 - x⁻¹ - 1) = -(x ^ 3 + x ^ 2 - 1) := by
+/-- (23) All torsion roots of the numerator, including the cancelled root at one. -/
+theorem coxeter_E_torsion_orders (m k : ℕ) (hm : 10 ≤ m) (hk : 0 < k)
+    (z : ℂ) (hz : IsPrimitiveRoot z k) :
+    z ^ (m - 2) * (z ^ 3 - z - 1) + (z ^ 3 + z ^ 2 - 1) = 0 ↔
+      k = 1 ∨ (k = 2 ∧ m % 2 = 1) ∨ (k = 3 ∧ m % 3 = 0) ∨ (k = 5 ∧ m % 5 = 4) ∨
+        (k = 8 ∧ m % 8 = 5) ∨ (k = 12 ∧ m % 12 = 6) ∨
+        (k = 18 ∧ m % 18 = 7) ∨ (k = 30 ∧ m % 30 = 8) := by
   sorry
 
 open Polynomial in
-/-- **(24) The mirror identity, polynomial form.**  Over any nontrivial commutative ring, the reversal of `X³ − X − 1` is
-`−(X³ + X² − 1)`. -/
-theorem mirror_reverse {R : Type*} [CommRing R] [Nontrivial R] :
-    (X ^ 3 - X - 1 : R[X]).reverse = -(X ^ 3 + X ^ 2 - 1) := by
-  sorry
-
-open Polynomial in
-/-- **(25) Every member of the family is anti-reciprocal.**  For every `n` and every `x ≠ 0` in any field,
-`x^(n+4)·χ_n(1/x) = −χ_n(x)`, `χ_n = x^(n+1)·(x³ − x − 1) + (x³ + x² − 1)`. -/
-theorem family_antireciprocal (n : ℕ) {K : Type*} [Field K] (x : K) (hx : x ≠ 0) :
-    x ^ (n + 4) * ((x⁻¹) ^ (n + 1) * ((x⁻¹) ^ 3 - x⁻¹ - 1) + ((x⁻¹) ^ 3 + (x⁻¹) ^ 2 - 1))
-      = -(x ^ (n + 1) * (x ^ 3 - x - 1) + (x ^ 3 + x ^ 2 - 1)) := by
-  sorry
-
-open Polynomial in
-/-- **(26) Anti-reciprocity, polynomial form.**  Over any commutative ring, `reflect (n+4) χ_n = −χ_n`. -/
-theorem family_reflect (n : ℕ) {R : Type*} [CommRing R] :
-    (X ^ (n + 1) * (X ^ 3 - X - 1) + (X ^ 3 + X ^ 2 - 1) : R[X]).reflect (n + 4)
-      = -(X ^ (n + 1) * (X ^ 3 - X - 1) + (X ^ 3 + X ^ 2 - 1)) := by
-  sorry
-
-open Polynomial in
-/-- **(27) The plastic polynomial is not reciprocal up to sign.**  `X³ − X − 1` over `ℤ` is neither its reversal nor the negative of its
-reversal. -/
-theorem plastic_not_reciprocal :
-    (X ^ 3 - X - 1 : ℤ[X]) ≠ (X ^ 3 - X - 1 : ℤ[X]).reverse ∧
-      (X ^ 3 - X - 1 : ℤ[X]) ≠ -(X ^ 3 - X - 1 : ℤ[X]).reverse := by
-  sorry
-
-open Polynomial in
-/-- **(28) The roots are not closed under inversion.**  In any field, if `ρ³ = ρ + 1` then `ρ⁻¹` is not a root of `X³ − X − 1`. -/
-theorem plastic_inv_not_root {K : Type*} [Field K] (rho : K) (hrho : rho ^ 3 = rho + 1) :
-    (rho⁻¹) ^ 3 ≠ rho⁻¹ + 1 := by
-  sorry
-
-open Polynomial in
-/-- **(29) Salem's nondegeneracy condition holds for the plastic polynomial.**  For any real `ρ` with `ρ³ = ρ + 1`, `P(1/ρ) ≠ 0` for `P = X³ − X − 1`
-(the hypothesis `P(1/α) ≠ 0` in the form used by the registered Salem
-entry PALOMAR-2026-09-02-000003). -/
-theorem plastic_salem_nondegenerate (rho : ℝ) (hrho : rho ^ 3 = rho + 1) :
-    ((X ^ 3 - X - 1 : ℤ[X]).map (Int.castRingHom ℝ)).eval rho⁻¹ ≠ 0 := by
-  sorry
-
-open Polynomial in
-/-- **(30) The `E_m` Coxeter polynomials times `X − 1` are anti-reciprocal.**  For every `m ≥ 4`, with `A` the `E_m` Cartan matrix of (18),
-`(X − 1)·charpoly(s_0 ⋯ s_{m−1})` has degree `m + 1` and equals the negative
-of its reflection at degree `m + 1`. -/
-theorem coxeter_E_antireciprocal (m : ℕ) (hm : 4 ≤ m) (A : Matrix (Fin m) (Fin m) ℤ)
+/-- (24) The characteristic polynomial splits into the Salem minimal polynomial and
+one copy of every cyclotomic factor selected by the seven rank congruences. -/
+theorem coxeter_E_salem_factorization (rho : ℝ) (hrho : rho ^ 3 = rho + 1)
+    (m : ℕ) (hm : 10 ≤ m) (A : Matrix (Fin m) (Fin m) ℤ)
     (hA : ∀ a b : Fin m, A a b =
       if (a : ℕ) = b then 2
       else if (((b : ℕ) = a + 1 ∧ (b : ℕ) ≤ m - 4) ∨ ((a : ℕ) = m - 4 ∧ (b : ℕ) = m - 3) ∨
@@ -587,57 +553,28 @@ theorem coxeter_E_antireciprocal (m : ℕ) (hm : 4 ≤ m) (A : Matrix (Fin m) (F
           (((a : ℕ) = b + 1 ∧ (a : ℕ) ≤ m - 4) ∨ ((b : ℕ) = m - 4 ∧ (a : ℕ) = m - 3) ∨
             ((b : ℕ) = m - 4 ∧ (a : ℕ) = m - 2) ∨ ((b : ℕ) = m - 2 ∧ (a : ℕ) = m - 1))
         then -1 else 0) :
-    ((X - 1) * Matrix.charpoly ((List.finRange m).map (fun i =>
-        1 - Matrix.diagonal (fun b => if b = i then 1 else 0) * A)).prod).natDegree = m + 1 ∧
-    ((X - 1) * Matrix.charpoly ((List.finRange m).map (fun i =>
-        1 - Matrix.diagonal (fun b => if b = i then 1 else 0) * A)).prod).reflect (m + 1)
-      = -((X - 1) * Matrix.charpoly ((List.finRange m).map (fun i =>
-        1 - Matrix.diagonal (fun b => if b = i then 1 else 0) * A)).prod) := by
+    ∃ lam : ℝ, 1 < lam ∧ lam < rho ∧
+      (Matrix.charpoly ((List.finRange m).map (fun i =>
+        1 - Matrix.diagonal (fun b => if b = i then 1 else 0) * A)).prod).map (Int.castRingHom ℚ) =
+        minpoly ℚ lam * ∏ k ∈ (Nat.divisors 360).filter (fun k =>
+          (k = 2 ∧ m % 2 = 1) ∨ (k = 3 ∧ m % 3 = 0) ∨ (k = 5 ∧ m % 5 = 4) ∨
+        (k = 8 ∧ m % 8 = 5) ∨ (k = 12 ∧ m % 12 = 6) ∨
+        (k = 18 ∧ m % 18 = 7) ∨ (k = 30 ∧ m % 30 = 8)), cyclotomic k ℚ := by
   sorry
 
-open Polynomial in
-/-- **(31) The `D_n` Coxeter polynomials.**  For every `n ≥ 4`, with `A` the generalized Cartan matrix of the star tree
-`D_n = T(2,2,n−2)` (long arm `0, …, n−4`, center `n−3`, leaves `n−2`, `n−1`),
-`(X − 1)·charpoly(s_0 ⋯ s_{n−1}) = (X² − 1)(X^(n−1) + 1)`. -/
-theorem coxeter_D_bridge (n : ℕ) (hn : 4 ≤ n) (A : Matrix (Fin n) (Fin n) ℤ)
-    (hA : ∀ a b : Fin n, A a b =
+/-- (25) Precisely seven residue classes modulo 30 give an irreducible
+Coxeter characteristic polynomial over the rationals. -/
+theorem coxeter_E_irreducible_iff (m : ℕ) (hm : 10 ≤ m) (A : Matrix (Fin m) (Fin m) ℤ)
+    (hA : ∀ a b : Fin m, A a b =
       if (a : ℕ) = b then 2
-      else if (((b : ℕ) = a + 1 ∧ (b : ℕ) ≤ n - 3) ∨ ((a : ℕ) = n - 3 ∧ (b : ℕ) = n - 2) ∨
-            ((a : ℕ) = n - 3 ∧ (b : ℕ) = n - 1)) ∨
-          (((a : ℕ) = b + 1 ∧ (a : ℕ) ≤ n - 3) ∨ ((b : ℕ) = n - 3 ∧ (a : ℕ) = n - 2) ∨
-            ((b : ℕ) = n - 3 ∧ (a : ℕ) = n - 1))
+      else if (((b : ℕ) = a + 1 ∧ (b : ℕ) ≤ m - 4) ∨ ((a : ℕ) = m - 4 ∧ (b : ℕ) = m - 3) ∨
+            ((a : ℕ) = m - 4 ∧ (b : ℕ) = m - 2) ∨ ((a : ℕ) = m - 2 ∧ (b : ℕ) = m - 1)) ∨
+          (((a : ℕ) = b + 1 ∧ (a : ℕ) ≤ m - 4) ∨ ((b : ℕ) = m - 4 ∧ (a : ℕ) = m - 3) ∨
+            ((b : ℕ) = m - 4 ∧ (a : ℕ) = m - 2) ∨ ((b : ℕ) = m - 2 ∧ (a : ℕ) = m - 1))
         then -1 else 0) :
-    (X - 1) * Matrix.charpoly ((List.finRange n).map (fun i =>
-        1 - Matrix.diagonal (fun b => if b = i then 1 else 0) * A)).prod
-      = (X ^ 2 - 1) * (X ^ (n - 1) + 1) := by
-  sorry
-
-open Polynomial in
-/-- **(32) The `D_n` Coxeter spectrum lies on the unit circle.**  For the `D_n` Cartan matrix of (31), every complex root of
-`charpoly(s_0 ⋯ s_{n−1})` has modulus one. -/
-theorem coxeter_D_unit_circle (n : ℕ) (hn : 4 ≤ n) (A : Matrix (Fin n) (Fin n) ℤ)
-    (hA : ∀ a b : Fin n, A a b =
-      if (a : ℕ) = b then 2
-      else if (((b : ℕ) = a + 1 ∧ (b : ℕ) ≤ n - 3) ∨ ((a : ℕ) = n - 3 ∧ (b : ℕ) = n - 2) ∨
-            ((a : ℕ) = n - 3 ∧ (b : ℕ) = n - 1)) ∨
-          (((a : ℕ) = b + 1 ∧ (a : ℕ) ≤ n - 3) ∨ ((b : ℕ) = n - 3 ∧ (a : ℕ) = n - 2) ∨
-            ((b : ℕ) = n - 3 ∧ (a : ℕ) = n - 1))
-        then -1 else 0)
-    (z : ℂ) (hz : (Matrix.charpoly ((List.finRange n).map (fun i =>
-        1 - Matrix.diagonal (fun b => if b = i then 1 else 0) * A)).prod).aeval z = 0) :
-    ‖z‖ = 1 := by
-  sorry
-
-open Polynomial in
-/-- **(33) The `D` seed is reciprocal up to sign.**  Over any nontrivial commutative ring, the reversal of `X² − 1` is
-`−(X² − 1)` — the right side of (31) is `X^(n−1)·(X² − 1) + (X² − 1)`, the
-same two-term shape as the family `χ_n` with a seed that is its own mirror up
-to sign (contrast (27)). The `D_n` spectrum is unimodular (32) because `D_n` is
-of finite type (its Coxeter element has finite order `2n − 2`), not because of
-the seed's self-reversal: `E_4, …, E_9` have the non-reciprocal seed of (27)
-and unimodular spectra. -/
-theorem d_seed_reverse {R : Type*} [CommRing R] [Nontrivial R] :
-    (X ^ 2 - 1 : R[X]).reverse = -(X ^ 2 - 1) := by
+    Irreducible ((Matrix.charpoly ((List.finRange m).map (fun i =>
+        1 - Matrix.diagonal (fun b => if b = i then 1 else 0) * A)).prod).map (Int.castRingHom ℚ)) ↔
+      m % 30 ∈ ({2, 10, 16, 20, 22, 26, 28} : Finset ℕ) := by
   sorry
 
 end PlasticThreshold

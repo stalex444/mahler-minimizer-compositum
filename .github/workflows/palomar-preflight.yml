@@ -1,6 +1,8 @@
 name: Palomar mechanical preflight
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       commit:
@@ -13,12 +15,12 @@ permissions:
 
 jobs:
   verify:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@65f0154ed776cd26c224254aa57b379137f28b0d
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@046554302064b2c83c2b924bea6db87fc5900c68
     with:
       repository: ${{ github.repository }}
-      commit: ${{ inputs.commit }}
-      pipeline_commit: 65f0154ed776cd26c224254aa57b379137f28b0d
-      request_id: mahlerbrdg02
+      commit: ${{ inputs.commit || github.sha }}
+      pipeline_commit: 046554302064b2c83c2b924bea6db87fc5900c68
+      request_id: mahlersalem3
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

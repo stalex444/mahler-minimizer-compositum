@@ -1,5 +1,5 @@
 name = "plastic_number_threshold"
-defaultTargets = ["PdtIrreducible", "PdtSalemFamily", "PdtRulerMinpoly", "PdtRulerRecurrence", "PdtRulerCensus", "PdtRulerMeasure", "PdtStarDet", "PdtCoxElt", "PdtCoxeterBridge", "PdtSalemCircle", "PdtSalemArith", "PdtSalemMinus", "PdtPisotLadder", "PdtSalemEndgame", "PdtPisotBoundary", "PdtSalemPlasticPattern", "PdtCoxeterSpectral", "PdtCoxeterMirror", "Challenge", "Solution"]
+defaultTargets = ["PdtIrreducible", "PdtSalemFamily", "PdtRulerMinpoly", "PdtRulerRecurrence", "PdtRulerCensus", "PdtRulerMeasure", "PdtStarDet", "PdtCoxElt", "PdtCoxeterBridge", "PdtSalemCircle", "PdtSalemArith", "PdtSalemMinus", "PdtPisotLadder", "PdtSalemEndgame", "PdtPisotBoundary", "PdtSalemPlasticPattern", "PdtCoxeterSpectral", "PdtCoxeterMirror", "PdtCoxeterCyclotomic", "PdtCoxeterSalemFactor", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -59,6 +59,12 @@ name = "PdtCoxeterSpectral"
 
 [[lean_lib]]
 name = "PdtCoxeterMirror"
+
+[[lean_lib]]
+name = "PdtCoxeterCyclotomic"
+
+[[lean_lib]]
+name = "PdtCoxeterSalemFactor"
 
 [[lean_lib]]
 name = "Challenge"

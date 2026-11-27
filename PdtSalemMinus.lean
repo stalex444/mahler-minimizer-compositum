@@ -338,11 +338,12 @@ lemma E_ne_one {t : ℝ} (ht : 0 < t) (ht2 : t < 2 * Real.pi) : E t ≠ 1 := by
 lies in `{τ, 1/τ}` — the `m + p − 3` interior circle points of the anchored count, the
 anchor root `1`, and `τ`, `1/τ` already exhaust the degree `m + p` of
 the monic `Rm_m`, by the multiset squeeze `S.val ≤ (Rm_m).roots`. -/
-theorem salem_root_trichotomy_minus (alpha : ℝ) (roots : Multiset ℂ)
+theorem roots_nodup_and_trichotomy_minus (alpha : ℝ) (roots : Multiset ℂ)
     (halpha : 1 < alpha) (hroots : ∀ r ∈ roots, ‖r‖ < 1)
     (hconj : roots.map (starRingEnd ℂ) = roots) (m : ℕ) (hm : 1 ≤ m)
     (hmp : 3 ≤ m + (roots.card + 1))
     (tau : ℝ) (htau : 1 < tau) (hroot : (Rm alpha roots m).eval ((tau : ℂ)) = 0) :
+    (Rm alpha roots m).roots.Nodup ∧
     ∀ z : ℂ, (Rm alpha roots m).eval z = 0 →
       ‖z‖ = 1 ∨ z = ((tau : ℂ)) ∨ z = ((tau : ℂ))⁻¹ := by
   classical
@@ -428,6 +429,7 @@ theorem salem_root_trichotomy_minus (alpha : ℝ) (roots : Multiset ℂ)
     omega
   have heq : S.val = (Rm alpha roots m).roots :=
     Multiset.eq_of_le_of_card_le hle hcards
+  refine ⟨heq ▸ S.nodup, ?_⟩
   intro z hz
   have hzmem : z ∈ (Rm alpha roots m).roots := Polynomial.mem_roots'.mpr ⟨hRne, hz⟩
   rw [← heq] at hzmem
@@ -438,6 +440,16 @@ theorem salem_root_trichotomy_minus (alpha : ℝ) (roots : Multiset ℂ)
   · rcases Finset.mem_insert.mp h with h1 | h1
     · exact Or.inr (Or.inl h1)
     · exact Or.inr (Or.inr (Finset.mem_singleton.mp h1))
+
+/-- The spectral trichotomy, forgetting the simplicity of the roots. -/
+theorem salem_root_trichotomy_minus (alpha : ℝ) (roots : Multiset ℂ)
+    (halpha : 1 < alpha) (hroots : ∀ r ∈ roots, ‖r‖ < 1)
+    (hconj : roots.map (starRingEnd ℂ) = roots) (m : ℕ) (hm : 1 ≤ m)
+    (hmp : 3 ≤ m + (roots.card + 1))
+    (tau : ℝ) (htau : 1 < tau) (hroot : (Rm alpha roots m).eval ((tau : ℂ)) = 0) :
+    ∀ z : ℂ, (Rm alpha roots m).eval z = 0 →
+      ‖z‖ = 1 ∨ z = ((tau : ℂ)) ∨ z = ((tau : ℂ))⁻¹ :=
+  (roots_nodup_and_trichotomy_minus alpha roots halpha hroots hconj m hm hmp tau htau hroot).2
 
 /-! ### The arithmetic certificate for the minus family -/
 
